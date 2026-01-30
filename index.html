@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منشئ الفيديوهات القرآنية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
+    <div id="app" class="min-h-screen p-4 md:p-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Header -->
+            <div class="mb-8 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                    منشئ الفيديوهات القرآنية
+                </h1>
+                <p class="text-gray-400 text-lg">
+                    أنشئ فيديوهات قرآنية احترافية بكل سهولة
+                </p>
+            </div>
+
+            <!-- Main Content -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Settings Panel -->
+                <div class="lg:col-span-1">
+                    <div class="bg-slate-800 rounded-lg border border-slate-700 p-6 sticky top-4">
+                        <h2 class="text-2xl font-bold mb-6">إعدادات الفيديو</h2>
+                        
+                        <!-- Surah Selection -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-semibold mb-2">السورة</label>
+                            <select id="surah" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 text-white">
+                                <option value="1">الفاتحة</option>
+                                <option value="2">البقرة</option>
+                                <option value="3">آل عمران</option>
+                                <option value="4">النساء</option>
+                                <option value="5">المائدة</option>
+                            </select>
+                        </div>
+
+                        <!-- Verses Range -->
+                        <div class="grid grid-cols-2 gap-3 mb-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">من آية</label>
+                                <input type="number" id="verseFrom" value="1" min="1" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">إلى آية</label>
+                                <input type="number" id="verseTo" value="7" min="1" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 text-white">
+                            </div>
+                        </div>
+
+                        <!-- Reciter Selection -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-semibold mb-2">القارئ</label>
+                            <select id="reciter" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 text-white">
+                                <option value="1">محمد إبراهيم الدعيع</option>
+                                <option value="2">أحمد الحذيفي</option>
+                                <option value="3">أحمد العجمي</option>
+                                <option value="4">محمود خليل الحصري</option>
+                                <option value="5">محمد جبريل</option>
+                            </select>
+                        </div>
+
+                        <!-- Font Style -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-semibold mb-2">نمط الخط</label>
+                            <select id="fontStyle" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 text-white">
+                                <option value="uthmani">خط عثماني حفص</option>
+                                <option value="naskh">خط نسخ</option>
+                                <option value="riq">خط الرقعة</option>
+                            </select>
+                        </div>
+
+                        <!-- Font Sizes -->
+                        <div class="grid grid-cols-2 gap-3 mb-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">حجم النص</label>
+                                <input type="number" id="fontSize" value="4" min="1" max="10" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">حجم الترجمة</label>
+                                <input type="number" id="translationSize" value="3" min="1" max="10" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 text-white">
+                            </div>
+                        </div>
+
+                        <!-- Orientation -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-semibold mb-2">اتجاه الفيديو</label>
+                            <select id="orientation" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 text-white">
+                                <option value="portrait">عمودي</option>
+                                <option value="landscape">أفقي</option>
+                                <option value="square">مربع</option>
+                            </select>
+                        </div>
+
+                        <!-- Colors -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-semibold mb-2">لون النص</label>
+                            <div class="flex items-center gap-3">
+                                <input type="color" id="fontColor" value="#ffffff" class="w-12 h-12 rounded-lg cursor-pointer">
+                                <input type="text" id="fontColorText" value="#ffffff" class="flex-1 bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="block text-sm font-semibold mb-2">لون الخلفية</label>
+                            <div class="flex items-center gap-3">
+                                <input type="color" id="bgColor" value="#000000" class="w-12 h-12 rounded-lg cursor-pointer">
+                                <input type="text" id="bgColorText" value="#000000" class="flex-1 bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Opacity -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-semibold mb-2">
+                                شفافية الخلفية: <span id="opacityValue">40</span>%
+                            </label>
+                            <input type="range" id="opacity" min="0" max="100" value="40" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer">
+                        </div>
+
+                        <!-- Background Image Upload -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-semibold mb-2">صورة الخلفية</label>
+                            <input type="file" id="bgImage" accept="image/*" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 text-white cursor-pointer">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview and Generator -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Tab Navigation -->
+                    <div class="flex gap-4 bg-slate-800 rounded-lg border border-slate-700 p-2">
+                        <button class="tab-btn flex-1 px-4 py-2 rounded-md font-semibold transition-all bg-blue-500 text-white" data-tab="preview">
+                            معاينة
+                        </button>
+                        <button class="tab-btn flex-1 px-4 py-2 rounded-md font-semibold transition-all bg-slate-700 text-gray-300 hover:bg-slate-600" data-tab="generate">
+                            إنشاء الفيديو
+                        </button>
+                    </div>
+
+                    <!-- Preview Tab -->
+                    <div id="preview-tab" class="tab-content">
+                        <div class="flex justify-center items-center">
+                            <div id="preview" class="border-4 border-slate-600 rounded-lg overflow-hidden relative flex items-center justify-center" style="width: 540px; height: 960px;">
+                                <div class="relative z-10 text-center px-6 py-8">
+                                    <h2 class="text-2xl font-bold mb-4" style="color: #ffffff;">
+                                        سورة الفاتحة
+                                    </h2>
+                                    <div class="text-lg leading-relaxed mb-6" style="font-size: 64px; color: #ffffff;">
+                                        ﷽
+                                    </div>
+                                    <p style="color: #ffffff;">
+                                        الآيات من 1 إلى 7
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Generate Tab -->
+                    <div id="generate-tab" class="tab-content hidden">
+                        <div class="bg-slate-800 rounded-lg border border-slate-700 p-6 space-y-6">
+                            <div class="bg-slate-700 rounded-lg p-4">
+                                <h3 class="font-semibold mb-3">ملخص الإعدادات</h3>
+                                <div class="grid grid-cols-2 gap-3 text-sm text-gray-300">
+                                    <div><span class="text-gray-400">السورة:</span> <span id="summary-surah">1</span></div>
+                                    <div><span class="text-gray-400">الآيات:</span> <span id="summary-verses">1-7</span></div>
+                                    <div><span class="text-gray-400">القارئ:</span> <span id="summary-reciter">محمد إبراهيم الدعيع</span></div>
+                                    <div><span class="text-gray-400">الاتجاه:</span> <span id="summary-orientation">عمودي</span></div>
+                                </div>
+                            </div>
+
+                            <div id="progress-bar" class="hidden">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-semibold">جاري إنشاء الفيديو...</span>
+                                    <span class="text-sm text-gray-400"><span id="progress-value">0</span>%</span>
+                                </div>
+                                <div class="w-full bg-slate-700 rounded-full h-3 overflow-hidden">
+                                    <div id="progress-fill" class="bg-gradient-to-r from-blue-400 to-cyan-400 h-full transition-all duration-300" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <div id="success-message" class="hidden bg-green-900 border border-green-700 rounded-lg p-4">
+                                <p class="text-green-100 mb-3">تم إنشاء الفيديو بنجاح! 🎉</p>
+                                <a href="#" id="download-btn" class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 px-6 py-2 rounded-lg font-semibold transition-colors">
+                                    ⬇️ تحميل الفيديو
+                                </a>
+                            </div>
+
+                            <button id="generate-btn" class="w-full bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 px-6 py-4 rounded-lg font-bold text-white transition-all">
+                                إنشاء الفيديو
+                            </button>
+
+                            <div class="bg-slate-700 rounded-lg p-4 text-sm text-gray-300">
+                                <p class="mb-2">ℹ️ معلومات:</p>
+                                <ul class="list-disc list-inside space-y-1 text-xs">
+                                    <li>الفيديو سيكون بجودة عالية مناسبة لوسائل التواصل</li>
+                                    <li>المعالجة قد تستغرق بعض الوقت حسب طول الآيات</li>
+                                    <li>سيتم إضافة الموسيقى القرآنية تلقائياً</li>
+                                    <li>الفيديو جاهز للمشاركة فوراً</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Section -->
+            <div class="mt-12 bg-slate-800 rounded-lg border border-slate-700 p-6">
+                <h3 class="text-xl font-bold mb-4">كيفية الاستخدام</h3>
+                <ul class="space-y-2 text-gray-300 list-disc list-inside">
+                    <li>اختر السورة والآيات المراد عرضها</li>
+                    <li>اختر القارئ المفضل</li>
+                    <li>خصص الألوان والخطوط والخلفيات</li>
+                    <li>اختر اتجاه الفيديو (عمودي/أفقي)</li>
+                    <li>معاينة النتيجة قبل الإنشاء</li>
+                    <li>انقر على إنشاء الفيديو وانتظر معالجته</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
